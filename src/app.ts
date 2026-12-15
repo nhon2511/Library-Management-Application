@@ -63,6 +63,9 @@ app.get('/healthz', async (_req: Request, res: Response) => {
 });
 
 // API Routes
+app.get('/', (_req: Request, res: Response) => {
+  ApiResponse.success(res, { version: '1.0.0' }, 'Library Management System API');
+});
 app.get('/api/v1', (_req: Request, res: Response) => {
   ApiResponse.success(res, { version: '1.0.0' }, 'Library Management System API v1');
 });

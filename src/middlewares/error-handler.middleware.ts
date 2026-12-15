@@ -4,14 +4,22 @@ import { logger } from '../utils/logger';
 
 export const errorHandler = (
   err: Error,
-  _req: Request,
+  req: Request,
   res: Response,
   _next: NextFunction,
 ): void => {
-  logger.error('Request failed', {
+  const statusCode = err instanceof ApiError ? err.statusCode : 500;
+  const details = {
     name: err.name,
-    statusCode: err instanceof ApiError ? err.statusCode : 500,
-  });
+    statusCode,
+    method: req.method,
+    path: req.path,
+  };
+  if (statusCode === 404) {
+    logger.warn('Request not found', details);
+  } else {
+    logger.error('Request failed', details);
+  }
 
   if (res.headersSent) {
     res.destroy();
