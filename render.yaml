@@ -6,7 +6,7 @@ services:
     buildCommand: npm ci --include=dev && npm run db:generate && npm run build
     startCommand: npm run db:deploy && npm start
     healthCheckPath: /healthz
-    autoDeployTrigger: checksPass
+    autoDeployTrigger: 'off'
     envVars:
       - key: NODE_ENV
         value: production
